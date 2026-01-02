@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To Do List - Aplikasi Manajemen Tugas Harian | Produktif & Efisien</title>  <meta name="description" content="Aplikasi To Do List modern dan profesional untuk mengelola tugas harian dengan fitur prioritas, deadline, filter, search, dan drag & drop. Gratis dan mudah digunakan." />
+  <meta name="keywords" content="todo list, task manager, manajemen tugas, produktivitas, aplikasi todo, to do list online, task organizer" />
+  <meta name="author" content="Ahmad Renaldy" />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="To Do List Modern - Aplikasi Manajemen Tugas" />
+  <meta property="og:description" content="Kelola tugas harian dengan mudah. Fitur lengkap: prioritas, deadline, filter, dan drag & drop." />
+  <meta property="og:url" content="https://yourdomain.com" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="To Do List Modern - Aplikasi Manajemen Tugas" />
+  <meta name="twitter:description" content="Kelola tugas harian dengan mudah dan efisien" />
+    
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "To Do List Modern",
+    "description": "Aplikasi manajemen tugas harian yang modern dan profesional",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Ahmad Renaldy"
+    }
+  }
+  </script>
+</head>
+<body data-theme="dark">
+    <!-- Main Application -->
+  <main class="app" role="application" aria-label="Aplikasi To Do List">
+    
+    <!-- =====================
+         HEADER SECTION
+    ===================== -->
+    <header class="app-header card">
+      <div class="title-group">
+        <h1>To Do List</h1>
+        <p class="subtitle">Kelola tugas harian — cepat, rapi & produktif</p>
+      </div>
+    </header>
+
+<div class="container">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="card">
+      <h2>Views</h2>
+      <div class="nav-item active" data-view="all">
+        <span class="icon">📋</span>
+        <span>All Tasks</span>
+        <span class="count" id="countAll">0</span>
+      </div>
+      <div class="nav-item" data-view="today">
+        <span class="icon">📅</span>
+        <span>Today</span>
+        <span class="count" id="countToday">0</span>
+      </div>
+      <div class="nav-item" data-view="upcoming">
+        <span class="icon">🗓️</span>
+        <span>Upcoming</span>
+        <span class="count" id="countUpcoming">0</span>
+      </div>
+      <div class="nav-item" data-view="completed">
+        <span class="icon">✅</span>
+        <span>Completed</span>
+        <span class="count" id="countCompleted">0</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Categories</h2>
+      <div class="category-list" id="categoryList"></div>
+      <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="addCategory()">
+        + Add Category
+      </button>
+    </div>
+
+    <div class="stats-card">
+      <h3>📊 Productivity</h3>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" id="statCompleted">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statStreak">0</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- HEADER -->
+    <div class="card header">
+      <div>
+        <h1 id="viewTitle">All Tasks</h1>
+        <p style="color: var(--muted); margin-top: 4px;" id="viewSubtitle">Manage your tasks efficiently</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" onclick="toggleTheme()" aria-pressed="false" id="themeBtn">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="btn btn-secondary" onclick="exportData()">
+          📥 Export
+        </button>
+        <button class="btn btn-primary" onclick="openTaskModal()">
+          + New Task
+        </button>
+      </div>
+    </div>
+
+    <!-- QUICK ADD -->
+    <div class="card quick-add">
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Quick add task... (Press Enter)" />
+        <button class="btn btn-primary" onclick="quickAddTask()">Add</button>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="card filters">
+      <input type="search" id="searchInput" placeholder="🔍 Search tasks..." />
+      <button class="filter-chip active" data-priority="all" onclick="filterByPriority('all')">All</button>
+      <button class="filter-chip" data-priority="high" onclick="filterByPriority('high')">High</button>
+      <button class="filter-chip" data-priority="medium" onclick="filterByPriority('medium')">Medium</button>
+      <button class="filter-chip" data-priority="low" onclick="filterByPriority('low')">Low</button>
+      <select id="sortSelect" onchange="sortTasks(this.value)">
+        <option value="priority">Sort: Priority</option>
+        <option value="dueDate">Sort: Due Date</option>
+        <option value="created">Sort: Created</option>
+        <option value="name">Sort: Name</option>
+      </select>
+    </div>
+
+    <!-- TASKS -->
+    <div class="card">
+      <div class="tasks-container" id="tasksList"></div>
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="icon">📭</div>
+        <p>No tasks found</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- TASK DETAIL MODAL -->
+<div class="modal" id="taskModal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 id="modalTitle">New Task</h2>
+      <button class="close-btn" onclick="closeModal()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editTaskId" />
+      
+      <div class="form-group">
+        <label>Task Title *</label>
+        <input type="text" id="modalTaskTitle" placeholder="Enter task title" />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="modalDescription" placeholder="Add description..."></textarea>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="modalPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select id="modalCategory"></select>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>Due Date</label>
+          <input type="date" id="modalDueDate" />
+        </div>
+
+        <div class="form-group">
+          <label>Due Time</label>
+          <input type="time" id="modalDueTime" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tags (Press Enter to add)</label>
+        <div class="tags-input" id="modalTagsContainer" onclick="document.getElementById('modalTagInput')?.focus()">
+          <input type="text" id="modalTagInput" placeholder="Add tags..." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Subtasks</label>
+        <div class="subtask-list" id="modalSubtasks"></div>
+        <div class="subtask-input-row">
+          <input type="text" id="subtaskInput" placeholder="Add subtask..." />
+          <button class="btn btn-secondary" onclick="addSubtask()">+</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="saveTask()">
+        💾 Save Task
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
